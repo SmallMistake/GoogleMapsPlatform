@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Jefferson Parish Data</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="initial-scale=1, width=device-width" />
+    <style>
+      /* Fullscreen map */
+      #map {
+        height: 100vh;
+        width: 100%;
+      }
+
+      /* Optional map control styles */
+      /*
+      .map-control {
+        background: white;
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        margin: 10px;
+      }
+      */
+    </style>
+  </head>
+  <body>
+    <div id="map"></div>
+
+    <script>
+
+      const styleOptions = {
+        strokeColor: 'green',
+        strokeWeight: 2,
+        strokeOpacity: 1,
+        fillColor: 'green',
+        fillOpacity: 0.3,
+      };
+
+      // Initialize the map
+      async function initMap() {
+        const { Map } = await google.maps.importLibrary("maps");
+
+        const center = { lat: 29.999777, lng: -90.178776 }; // Jefferson Parish, LA
+        const map = new Map(document.getElementById("map"), {
+          center,
+          zoom: 12,
+          mapId: "c9c8f591cb6788cf699a57fb", // optional custom style
+        });
+        
+        // Dataset ID for NYC park data.
+        const datasetId = '52276342-c550-4200-a937-a8c63c9a281b';
+        //@ts-ignore
+        // [START maps_dds_datasets_polygon_featurelayer]
+        const datasetLayer = map.getDatasetFeatureLayer(datasetId);
+        datasetLayer.style = styleOptions;
+        // [END maps_dds_datasets_polygon_featurelayer]
+
+        // [START maps_dds_datasets_polygon_attribution_div]
+        // Create an attribution DIV and add the attribution to the map.
+        const attributionDiv = document.createElement('div');
+        const attributionControl = createAttribution(map);
+        attributionDiv.appendChild(attributionControl);
+        map.controls[google.maps.ControlPosition.LEFT_BOTTOM].push(attributionDiv);
+        // [END maps_dds_datasets_polygon_attribution_div]
+
+        /*
+        // Add dataset as a feature layer
+        const datasetLayer = new DatasetFeatureLayer({
+          map: map,
+          datasetId: "52276342-c550-4200-a937-a8c63c9a281b", // <-- paste your dataset ID here
+        });
+
+        // Optional: log clicks
+        datasetLayer.addListener("click", (e) => {
+          console.log("Clicked feature:", e.feature);
+        });
+
+        // Example marker
+        new google.maps.Marker({
+          position: { lat: 29.999777, lng: -90.178776 },
+          map,
+          title: "Jefferson Parish Center",
+        });
+        */
+      }
+
+      // Create a custom control to hold attribution text.
+      // [START maps_dds_datasets_polygon_attribution_control]
+      function createAttribution(map) {
+          const attributionLabel = document.createElement('div');
+          // Define CSS styles.
+          attributionLabel.style.backgroundColor = '#fff';
+          attributionLabel.style.opacity = '0.7';
+          attributionLabel.style.fontFamily = 'Roboto,Arial,sans-serif';
+          attributionLabel.style.fontSize = '10px';
+          attributionLabel.style.padding = '2px';
+          attributionLabel.style.margin = '2px';
+          attributionLabel.textContent = 'Data source: Etienne Blanchat';
+          return attributionLabel;
+      }
+      // [END maps_dds_datasets_polygon_attribution_control]
+    </script>
+
+    <!-- Load the Google Maps API -->
+    <script
+      async
+      defer
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAJD4OnQVCiHhKjvZjsCb6pgVgvjBuL3fQ&callback=initMap&libraries=maps"
+    ></script>
+  </body>
+</html>
